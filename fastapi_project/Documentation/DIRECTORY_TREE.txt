@@ -1,0 +1,256 @@
+fastapi_project/
+│
+├── 📱 FRONTEND/
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css                    # Modern responsive stylesheet
+│   │   └── js/
+│   │       ├── auth.js                      # Login/Signup functionality
+│   │       └── crud.js                      # Dashboard & CRUD operations
+│   └── templates/
+│       ├── index.html                       # Landing page
+│       ├── login.html                       # User login page
+│       ├── signup.html                      # User registration page
+│       ├── crud.html                        # User dashboard (protected)
+│       └── overview.html                    # Project overview page
+│
+├── 🔧 BACKEND (app)/
+│   ├── api/
+│   │   ├── v1/
+│   │   │   ├── endpoints/
+│   │   │   │   ├── auth.py                  # POST /signup, /login
+│   │   │   │   ├── users.py                 # GET/PUT/DELETE /users/*
+│   │   │   │   └── __init__.py
+│   │   │   ├── api.py                       # API router aggregation
+│   │   │   └── __init__.py
+│   │   └── __init__.py
+│   │
+│   ├── core/
+│   │   ├── config.py                        # Settings & environment vars
+│   │   ├── security.py                      # JWT, hashing, auth helpers
+│   │   └── __init__.py
+│   │
+│   ├── db/
+│   │   ├── session.py                       # Database connection & session
+│   │   └── __init__.py
+│   │
+│   ├── models/
+│   │   ├── user.py                          # SQLAlchemy User model
+│   │   └── __init__.py
+│   │
+│   ├── schemas/
+│   │   ├── user.py                          # Pydantic validation schemas
+│   │   └── __init__.py
+│   │
+│   ├── services/
+│   │   ├── user_service.py                  # Business logic layer
+│   │   └── __init__.py
+│   │
+│   ├── utils/
+│   │   └── __init__.py                      # Utility functions
+│   │
+│   ├── main.py                              # FastAPI app entry point
+│   └── __init__.py
+│
+├── 🗄️ DATABASE/
+│   ├── alembic/                             # Database migrations
+│   │   └── (migration files)
+│   └── tests/                               # Test files
+│
+├── 🚀 SCRIPTS/
+│   ├── init_db.py                           # Initialize database tables
+│   ├── create_superuser.py                  # Create admin user
+│   ├── run.sh                               # Linux/Mac launcher
+│   └── run.bat                              # Windows launcher
+│
+├── ⚙️ CONFIGURATION/
+│   ├── .env.example                         # Environment template
+│   ├── .gitignore                           # Git ignore patterns
+│   └── requirements.txt                     # Python dependencies
+│
+└── 📚 DOCUMENTATION/
+    ├── README.md                            # Main documentation
+    ├── QUICKSTART.md                        # Quick setup guide
+    ├── FRONTEND_GUIDE.md                    # Frontend usage
+    ├── PROJECT_STRUCTURE.md                 # Structure overview
+    ├── SETUP_COMPLETE.md                    # Features & URLs
+    ├── ARCHITECTURE.md                      # System architecture
+    └── DIRECTORY_TREE.txt                   # This file
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         FILE DESCRIPTIONS
+═══════════════════════════════════════════════════════════════════════════
+
+FRONTEND FILES:
+──────────────
+📄 style.css          - Responsive CSS with custom variables, modern design
+📄 auth.js            - Login/signup form handlers, token management
+📄 crud.js            - Dashboard logic, profile updates, admin features
+📄 index.html         - Landing page with feature showcase
+📄 login.html         - User authentication form
+📄 signup.html        - User registration with validation
+📄 crud.html          - Dashboard with profile & admin panel
+📄 overview.html      - Interactive project overview
+
+BACKEND FILES:
+─────────────
+📄 main.py            - FastAPI app, routes, middleware, static files
+📄 config.py          - Pydantic settings, environment variables
+📄 security.py        - JWT creation, password hashing, auth dependencies
+📄 session.py         - SQLAlchemy engine, session factory, DB dependency
+📄 user.py (models)   - User database model (table definition)
+📄 user.py (schemas)  - Pydantic schemas for validation
+📄 user_service.py    - CRUD operations, business logic
+📄 auth.py            - Signup & login endpoints
+📄 users.py           - User management endpoints (CRUD)
+📄 api.py             - Router aggregation for v1 API
+
+SCRIPTS:
+────────
+📄 init_db.py         - Creates database tables
+📄 create_superuser.py- Creates default admin user
+📄 run.sh             - Bash script to run app (Linux/Mac)
+📄 run.bat            - Batch script to run app (Windows)
+
+CONFIGURATION:
+──────────────
+📄 .env.example       - Template for environment variables
+📄 .gitignore         - Files to ignore in git
+📄 requirements.txt   - Python package dependencies
+
+DOCUMENTATION:
+──────────────
+📄 README.md          - Complete project documentation
+📄 QUICKSTART.md      - Fast 5-minute setup guide
+📄 FRONTEND_GUIDE.md  - How to use the web interface
+📄 PROJECT_STRUCTURE.md - Code organization overview
+📄 SETUP_COMPLETE.md  - All URLs and features list
+📄 ARCHITECTURE.md    - System architecture diagrams
+📄 DIRECTORY_TREE.txt - Project file tree (this file)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         STATISTICS
+═══════════════════════════════════════════════════════════════════════════
+
+Total Directories:    20+
+Total Files:          35+
+Lines of Code:        2000+
+Documentation Pages:  7
+
+Backend Files:        15
+Frontend Files:       8
+Config Files:         4
+Scripts:              4
+Documentation:        7
+
+
+═══════════════════════════════════════════════════════════════════════════
+                      ROUTE MAPPING
+═══════════════════════════════════════════════════════════════════════════
+
+FRONTEND ROUTES (HTML Pages):
+─────────────────────────────
+GET  /                → frontend/templates/index.html
+GET  /login           → frontend/templates/login.html
+GET  /signup          → frontend/templates/signup.html
+GET  /crud            → frontend/templates/crud.html
+GET  /overview        → frontend/templates/overview.html
+
+API ROUTES (JSON Responses):
+───────────────────────────
+POST   /api/v1/auth/signup              → app/api/v1/endpoints/auth.py
+POST   /api/v1/auth/login               → app/api/v1/endpoints/auth.py
+GET    /api/v1/users/me                 → app/api/v1/endpoints/users.py
+PUT    /api/v1/users/me                 → app/api/v1/endpoints/users.py
+POST   /api/v1/users/me/change-password → app/api/v1/endpoints/users.py
+GET    /api/v1/users/                   → app/api/v1/endpoints/users.py
+GET    /api/v1/users/{id}               → app/api/v1/endpoints/users.py
+PUT    /api/v1/users/{id}               → app/api/v1/endpoints/users.py
+DELETE /api/v1/users/{id}               → app/api/v1/endpoints/users.py
+
+DOCUMENTATION ROUTES:
+────────────────────
+GET  /docs            → Swagger UI (auto-generated)
+GET  /redoc           → ReDoc (auto-generated)
+GET  /health          → Health check endpoint
+
+STATIC FILES:
+────────────
+/static/*             → frontend/static/*
+
+
+═══════════════════════════════════════════════════════════════════════════
+                      DEPENDENCY GRAPH
+═══════════════════════════════════════════════════════════════════════════
+
+main.py
+ ├── api_router (from api.py)
+ │   ├── auth.router (from endpoints/auth.py)
+ │   │   └── user_service (from services/user_service.py)
+ │   │       ├── User model (from models/user.py)
+ │   │       ├── UserCreate schema (from schemas/user.py)
+ │   │       └── security functions (from core/security.py)
+ │   │
+ │   └── users.router (from endpoints/users.py)
+ │       ├── user_service (from services/user_service.py)
+ │       ├── get_current_user (from core/security.py)
+ │       └── get_current_superuser (from core/security.py)
+ │
+ ├── settings (from core/config.py)
+ ├── engine, Base (from db/session.py)
+ └── CORSMiddleware, StaticFiles (from fastapi)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                      DATABASE STRUCTURE
+═══════════════════════════════════════════════════════════════════════════
+
+Table: users
+┌──────────────┬──────────────┬──────────────┬──────────────┐
+│ Column       │ Type         │ Constraints  │ Default      │
+├──────────────┼──────────────┼──────────────┼──────────────┤
+│ id           │ INTEGER      │ PRIMARY KEY  │ AUTO         │
+│ email        │ VARCHAR      │ UNIQUE, NOT NULL │          │
+│ username     │ VARCHAR      │ UNIQUE, NOT NULL │          │
+│ full_name    │ VARCHAR      │ NULL         │              │
+│ hashed_password│ VARCHAR    │ NOT NULL     │              │
+│ is_active    │ BOOLEAN      │              │ TRUE         │
+│ is_superuser │ BOOLEAN      │              │ FALSE        │
+│ created_at   │ TIMESTAMP    │              │ NOW()        │
+│ updated_at   │ TIMESTAMP    │              │ ON UPDATE    │
+└──────────────┴──────────────┴──────────────┴──────────────┘
+
+Indexes:
+  • PRIMARY KEY on id
+  • UNIQUE INDEX on email
+  • UNIQUE INDEX on username
+
+
+═══════════════════════════════════════════════════════════════════════════
+                      ENVIRONMENT VARIABLES
+═══════════════════════════════════════════════════════════════════════════
+
+Required in .env file:
+
+DATABASE_URL                    - PostgreSQL connection string
+DATABASE_HOST                   - Database host (default: localhost)
+DATABASE_PORT                   - Database port (default: 5432)
+DATABASE_USER                   - Database user
+DATABASE_PASSWORD               - Database password
+DATABASE_NAME                   - Database name
+
+SECRET_KEY                      - JWT secret key (generate random)
+ALGORITHM                       - JWT algorithm (default: HS256)
+ACCESS_TOKEN_EXPIRE_MINUTES     - Token expiry (default: 30)
+REFRESH_TOKEN_EXPIRE_DAYS       - Refresh token expiry (default: 7)
+
+PROJECT_NAME                    - Application name
+API_V1_PREFIX                   - API prefix (default: /api/v1)
+DEBUG                           - Debug mode (default: True)
+
+BACKEND_CORS_ORIGINS            - Allowed CORS origins (JSON array)
+
+
+═══════════════════════════════════════════════════════════════════════════
